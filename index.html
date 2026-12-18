@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 検索エンジンに載らないようにする設定 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Christmas Dinner 2026 - Dear Daisuke</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Noto+Serif+JP:wght@300;500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b1914;
+      color: #f4ebd0;
+      font-family: 'Noto Serif JP', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 扉のオーバーレイ（秘密の扉） */
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      pointer-events: auto;
+      transition: opacity 0.8s ease 1.2s, visibility 0.8s ease 1.2s;
+    }
+
+    .door {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #10261e 0%, #091712 100%);
+      border: 2px solid #c5a059;
+      position: relative;
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+    }
+
+    .door-left {
+      border-right: 1px solid #c5a059;
+      transform-origin: left;
+    }
+
+    .door-right {
+      border-left: 1px solid #c5a059;
+      transform-origin: right;
+    }
+
+    #door-overlay.open .door-left {
+      transform: perspective(1200px) rotateY(-105deg);
+    }
+
+    #door-overlay.open .door-right {
+      transform: perspective(1200px) rotateY(105deg);
+    }
+
+    #door-overlay.open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-content {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1001;
+      text-align: center;
+      width: 90%;
+      max-width: 340px;
+      transition: opacity 0.5s ease;
+    }
+
+    #door-overlay.open .door-content {
+      opacity: 0;
+    }
+
+    .door-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.15em;
+      color: #d4af37;
+      margin-bottom: 8px;
+    }
+
+    .door-sub {
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      color: #f4ebd0;
+      margin-bottom: 24px;
+    }
+
+    /* パスコード入力エリア */
+    .passcode-area {
+      margin-bottom: 22px;
+    }
+
+    .passcode-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: #cfc6ad;
+      margin-bottom: 10px;
+    }
+
+    .passcode-input {
+      width: 210px;
+      padding: 10px 14px;
+      background: rgba(11, 25, 20, 0.85);
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      color: #f4ebd0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.15em;
+      text-align: center;
+      outline: none;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .passcode-input::placeholder {
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: rgba(244, 235, 208, 0.45);
+    }
+
+    .passcode-input:focus {
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+
+    .passcode-input.error {
+      border-color: #e06c75;
+      animation: shake 0.4s ease;
+    }
+
+    .error-msg {
+      color: #e06c75;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      min-height: 1.2em;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    /* 鍵のボタン */
+    .key-btn {
+      background: rgba(11, 25, 20, 0.7);
+      border: 1.5px solid #d4af37;
+      border-radius: 50%;
+      width: 78px;
+      height: 78px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+      animation: floatKey 2.6s ease-in-out infinite;
+    }
+
+    .key-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
+    }
+
+    .key-svg {
+      width: 34px;
+      height: 34px;
+      fill: #d4af37;
+      transition: transform 0.6s ease;
+    }
+
+    #door-overlay.open .key-svg {
+      transform: rotate(90deg);
+    }
+
+    .key-hint {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: #d4af37;
+    }
+
+    @keyframes floatKey {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* 雪のエフェクト */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1em;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* トナカイ＆ソリのアニメーション */
+    .reindeer-track {
+      position: fixed;
+      top: 12%;
+      left: -250px;
+      z-index: 5;
+      pointer-events: none;
+      animation: flyAcross 18s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes flyAcross {
+      0% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(35vw) translateY(-15px); }
+      50% { transform: translateX(70vw) translateY(10px); }
+      75% { transform: translateX(105vw) translateY(-10px); }
+      100% { transform: translateX(calc(100vw + 400px)) translateY(0); }
+    }
+
+    .reindeer-svg {
+      width: 140px;
+      fill: #d4af37;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+    }
+
+    /* メニュー本体 */
+    .menu-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 48px 32px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(11, 25, 20, 0.88);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .menu-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      letter-spacing: 0.12em;
+      color: #d4af37;
+      margin-bottom: 6px;
+    }
+
+    header p.date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      color: #c5a059;
+      margin-bottom: 36px;
+    }
+
+    .course {
+      margin-bottom: 32px;
+    }
+
+    .course-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      color: #d4af37;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .course-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .course-title-ja {
+      font-size: 0.9rem;
+      color: #cfc6ad;
+      line-height: 1.6;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 24px auto;
+    }
+
+    /* 次のページへ進むボタン */
+    .next-btn {
+      margin-top: 32px;
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      padding: 12px 32px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .next-btn:hover {
+      background: #d4af37;
+      color: #0b1914;
+    }
+
+    /* 最後の「Let's enjoy!」ページ */
+    #enjoy-page {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at center, #132c23 0%, #07110d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #enjoy-page.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .enjoy-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-style: italic;
+      color: #d4af37;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      text-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+    }
+
+    .enjoy-sub {
+      font-size: 1.05rem;
+      color: #f4ebd0;
+      letter-spacing: 0.15em;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+
+    .back-btn {
+      background: transparent;
+      color: #c5a059;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      padding: 10px 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      border-color: #d4af37;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 秘密の扉（合言葉＆鍵で開く） -->
+  <div id="door-overlay">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+    <div class="door-content">
+      <div class="door-title">Dear Daisuke</div>
+      <div class="door-sub">Special Christmas Dinner 2026</div>
+
+      <div class="passcode-area">
+        <div class="passcode-label">合言葉を入力してください</div>
+        <input
+          type="password"
+          id="passcode-input"
+          class="passcode-input"
+          placeholder="Enter passcode"
+          autocomplete="off"
+          onkeydown="if(event.key === 'Enter') checkPasscode();"
+        >
+        <div class="error-msg" id="error-msg"></div>
+      </div>
+
+      <button class="key-btn" onclick="checkPasscode()" aria-label="Unlock Menu">
+        <svg class="key-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.5 14C4.46 14 2 11.54 2 8.5S4.46 3 7.5 3c2.42 0 4.47 1.56 5.2 3.74L22 7v3h-2v2h-2v-2h-5.3c-.73 2.18-2.78 4-5.2 4zm0-8C6.12 6 5 7.12 5 8.5S6.12 11 7.5 11 10 9.88 10 8.5 8.88 6 7.5 6z"/>
+        </svg>
+      </button>
+      <div class="key-hint">Tap the Key to Unlock</div>
+    </div>
+  </div>
+
+  <!-- 雪 -->
+  <div class="snow-container" id="snow-container"></div>
+
+  <!-- トナカイ＆ソリ -->
+  <div class="reindeer-track">
+    <svg class="reindeer-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+      <!-- ソリ -->
+      <path d="M10 42 Q25 48 45 45 L55 30 L45 30 L40 40 L20 40 L18 25 L10 25 Z M5 48 Q25 56 50 48 L52 46 Q25 53 7 46 Z" />
+      <!-- 手綱 -->
+      <path d="M52 34 Q80 38 115 28" stroke="#d4af37" stroke-width="1.2" fill="none" />
+      <!-- トナカイ -->
+      <path d="M115 28 C120 22, 132 22, 138 28 L145 20 L150 22 L148 28 L155 25 L156 28 L146 32 L142 36 L146 46 L143 47 L138 38 L128 38 L124 47 L121 46 L124 36 L116 32 Z" />
+      <!-- 角 -->
+      <path d="M145 20 L143 10 M143 14 L138 12 M143 12 L147 9" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- メニュー表 -->
+  <main class="menu-wrapper">
+    <header>
+      <h1>Christmas Dinner</h1>
+      <p class="date">2026.12.18 — For Daisuke</p>
+    </header>
+
+    <section class="course">
+      <div class="course-label">Antipasto</div>
+      <div class="course-title-en">Strawberry &amp; Burrata Wreath Salad</div>
+      <div class="course-title-ja">いちごとブッラータチーズのリースサラダ（フリルアイス・生ハム添え）</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="course">
+      <div class="course-label">Starter</div>
+      <div class="course-title-en">Smoked Salmon Canapés &amp; Carpaccio</div>
+      <div class="course-title-ja">スモークサーモンとクリームチーズのカナッペ＆カルパッチョ</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="course">
+      <div class="course-label">Pasta</div>
+      <div class="course-title-en">Rich Shrimp Fettuccine</div>
+      <div class="course-title-ja">濃厚エビの生フェットチーネ</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="course">
+      <div class="course-label">Main Dish</div>
+      <div class="course-title-en">Herb Roast Chicken &amp; Potatoes</div>
+      <div class="course-title-ja">ハーブ香るローストチキンとじゃがいものグリル</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="course">
+      <div class="course-label">Dessert</div>
+      <div class="course-title-en">Cinnamon Rolls</div>
+      <div class="course-title-ja">シナモンロール</div>
+    </section>
+
+    <button class="next-btn" onclick="showEnjoyPage()">Next →</button>
+  </main>
+
+  <!-- 最後のページ -->
+  <section id="enjoy-page">
+    <div class="enjoy-title">Let's enjoy!</div>
+    <p class="enjoy-sub">Merry Christmas 2026<br>特別な夜にしましょう🥂</p>
+    <button class="back-btn" onclick="hideEnjoyPage()">← Back to Menu</button>
+  </section>
+
+  <script>
+    // パスコード（大文字・小文字どちらでもOK）
+    const SECRET_CODE = "daisuke";
+
+    function checkPasscode() {
+      const inputEl = document.getElementById('passcode-input');
+      const errorMsg = document.getElementById('error-msg');
+      const value = inputEl.value.trim().toLowerCase();
+
+      if (value === SECRET_CODE) {
+        errorMsg.textContent = '';
+        inputEl.classList.remove('error');
+        document.getElementById('door-overlay').classList.add('open');
+      } else {
+        errorMsg.textContent = '合言葉が違うようです。もう一度試してみてください。';
+        inputEl.classList.remove('error');
+        void inputEl.offsetWidth; // アニメーションをやり直すため
+        inputEl.classList.add('error');
+      }
+    }
+
+    function showEnjoyPage() {
+      document.getElementById('enjoy-page').classList.add('show');
+    }
+
+    function hideEnjoyPage() {
+      document.getElementById('enjoy-page').classList.remove('show');
+    }
+
+    // 雪を生成
+    const snowContainer = document.getElementById('snow-container');
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.innerHTML = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+      flake.style.opacity = Math.random() * 0.6 + 0.2;
+      flake.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      snowContainer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
